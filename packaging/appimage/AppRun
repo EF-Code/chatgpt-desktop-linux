@@ -1,2 +1,8 @@
 #!/bin/sh
 set -eu
+
+resolve_appdir() {
+    source="$0"
+    while [ -L "$source" ]; do
+        dir=$(CDPATH= cd -- "$(dirname -- "$source")" && pwd)
+        source=$(readlink -- "$source")
