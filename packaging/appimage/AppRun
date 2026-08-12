@@ -23,3 +23,6 @@ if [ "${CODEX_LINUX_DISABLE_GPU_COMPOSITING:-1}" = 1 ]; then
         [ "$arg" = --disable-gpu-compositing ] && has_gpu_flag=1
     done
     [ "$has_gpu_flag" -eq 1 ] || set -- --disable-gpu-compositing "$@"
+fi
+
+exec "$APPDIR/usr/lib/chatgpt/codex-launcher" "$@"
