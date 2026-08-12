@@ -16,3 +16,6 @@ resolve_appdir() {
 
 APPDIR=${APPDIR:-$(resolve_appdir)}
 export APPDIR
+
+if [ "${CODEX_LINUX_DISABLE_GPU_COMPOSITING:-1}" = 1 ]; then
+    has_gpu_flag=0
