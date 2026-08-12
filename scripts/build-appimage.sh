@@ -19,3 +19,6 @@ DEB_PATH=${CHATGPT_DEB_PATH:-${HOME}/Downloads/chatgpt_amd64.deb}
 DEB_URL=${CHATGPT_DEB_URL}
 DEB_SHA256=${CHATGPT_DEB_SHA256}
 APPIMAGETOOL_PATH=${APPIMAGETOOL:-}
+
+info() { printf '[INFO] %s\n' "$*" >&2; }
+error() { printf '[ERROR] %s\n' "$*" >&2; exit 1; }
