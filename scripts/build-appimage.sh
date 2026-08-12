@@ -85,3 +85,7 @@ resolve_appimagetool() {
 DEB_PATH=$(resolve_deb)
 APPIMAGETOOL_PATH=$(resolve_appimagetool)
 mkdir -p "$BUILD_DIR" "$DIST_DIR"
+
+APPDIR=$(mktemp -d "$BUILD_DIR/appdir.XXXXXX")
+cleanup() { rm -rf "$APPDIR"; }
+trap cleanup EXIT
