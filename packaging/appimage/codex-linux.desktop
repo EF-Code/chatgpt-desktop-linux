@@ -2,3 +2,5 @@
 Name=ChatGPT
 Comment=ChatGPT by OpenAI
 GenericName=AI assistant
+Exec=codex-linux %U
+Icon=codex-linux
