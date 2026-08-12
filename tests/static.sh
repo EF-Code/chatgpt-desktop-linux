@@ -10,7 +10,7 @@ if grep -nE 'CODEX_(CLI_PATH|ELECTRON_RESOURCES_PATH|LINUX_APP_DIR)=' "$repo_dir
     exit 1
 fi
 
-if grep -n 'codex-linux/electron-user-data' "$repo_dir/packaging/appimage/AppRun"; then
+if grep -n 'chatgpt-desktop-linux/electron-user-data' "$repo_dir/packaging/appimage/AppRun"; then
     printf '[ERROR] AppRun must not force a separate profile by default\n' >&2
     exit 1
 fi
