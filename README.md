@@ -59,3 +59,7 @@ The current pin is in [`versions.env`](versions.env). Update it only after obtai
 The AppImage tool is also pinned by SHA-256. Its continuous-build URL is a build dependency, not part of this repository's distributed payload.
 
 GitHub Actions builds and smoke-tests the AppImage but deliberately does not upload or publish the generated binary. This keeps the repository source-only; build locally from an authorized copy of the official package.
+
+## Scope and license
+
+This is an unofficial community wrapper and is not affiliated with OpenAI. ChatGPT, Codex, OpenAI names, trademarks, services, application code, binaries, and assets remain the property of OpenAI or their respective owners. Users must obtain and use the application in accordance with applicable OpenAI terms.
