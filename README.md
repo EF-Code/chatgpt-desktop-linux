@@ -55,3 +55,5 @@ The AppImage still uses host GTK, graphics, audio, DBus, and desktop-integration
 ## Provenance and updates
 
 The current pin is in [`versions.env`](versions.env). Update it only after obtaining a package from the official download flow and verifying the corresponding official repository index entry. The builder refuses a digest mismatch.
+
+The AppImage tool is also pinned by SHA-256. Its continuous-build URL is a build dependency, not part of this repository's distributed payload.
