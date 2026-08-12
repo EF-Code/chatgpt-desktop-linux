@@ -8,3 +8,8 @@ APPIMAGE=${1:-}
 }
 [ -f "$APPIMAGE" ] || { printf '[ERROR] Missing AppImage: %s\n' "$APPIMAGE" >&2; exit 1; }
 [ -x "$APPIMAGE" ] || { printf '[ERROR] AppImage is not executable: %s\n' "$APPIMAGE" >&2; exit 1; }
+
+file "$APPIMAGE" | grep -q 'ELF' || {
+    printf '[ERROR] File is not an ELF AppImage: %s\n' "$APPIMAGE" >&2
+    exit 1
+}
