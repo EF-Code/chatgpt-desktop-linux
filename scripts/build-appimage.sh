@@ -57,3 +57,8 @@ resolve_deb() {
         }
         printf '%s\n' "$DEB_PATH"
         return
+    fi
+    DEB_PATH="$CACHE_DIR/chatgpt_${CHATGPT_VERSION}_amd64.deb"
+    download_verified "$DEB_URL" "$DEB_SHA256" "$DEB_PATH"
+    printf '%s\n' "$DEB_PATH"
+}
