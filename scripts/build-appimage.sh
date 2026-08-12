@@ -46,3 +46,9 @@ download_verified() {
     [ "$actual" = "$digest" ] || {
         error "SHA-256 mismatch for $output: expected $digest, got $actual"
     }
+}
+
+resolve_deb() {
+    local actual
+    if [ -f "$DEB_PATH" ]; then
+        actual=$(sha256sum "$DEB_PATH" | awk '{print $1}')
