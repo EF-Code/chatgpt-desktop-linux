@@ -23,3 +23,7 @@ Build and verify:
 ```bash
 ./scripts/build-appimage.sh
 ./scripts/smoke-test.sh dist/codex-linux-26.803.81509-x86_64.AppImage
+```
+
+The builder reuses `~/Downloads/chatgpt_amd64.deb` when it is present. To use another authorized copy:
+
