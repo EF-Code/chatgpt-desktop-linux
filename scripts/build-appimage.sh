@@ -68,3 +68,9 @@ resolve_appimagetool() {
         [ -x "$APPIMAGETOOL_PATH" ] || error "APPIMAGETOOL is not executable: $APPIMAGETOOL_PATH"
         printf '%s\n' "$APPIMAGETOOL_PATH"
         return
+    fi
+
+    if command -v appimagetool >/dev/null 2>&1; then
+        APPIMAGETOOL_PATH=$(command -v appimagetool)
+        printf '%s\n' "$APPIMAGETOOL_PATH"
+        return
