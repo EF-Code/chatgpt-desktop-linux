@@ -48,3 +48,6 @@ If the host does not provide FUSE, use the AppImage runtime fallback:
 
 ```bash
 ./dist/codex-linux-26.803.81509-x86_64.AppImage --appimage-extract-and-run
+```
+
+The AppImage still uses host GTK, graphics, audio, DBus, and desktop-integration libraries. It is not a promise of universal binary compatibility, and OpenAI does not provide support for this repackaging.
