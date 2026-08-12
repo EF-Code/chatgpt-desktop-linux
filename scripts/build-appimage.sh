@@ -80,3 +80,8 @@ resolve_appimagetool() {
     download_verified "$APPIMAGETOOL_URL" "$APPIMAGETOOL_SHA256" "$APPIMAGETOOL_PATH"
     chmod 0755 "$APPIMAGETOOL_PATH"
     printf '%s\n' "$APPIMAGETOOL_PATH"
+}
+
+DEB_PATH=$(resolve_deb)
+APPIMAGETOOL_PATH=$(resolve_appimagetool)
+mkdir -p "$BUILD_DIR" "$DIST_DIR"
