@@ -22,3 +22,7 @@ APPIMAGETOOL_PATH=${APPIMAGETOOL:-}
 
 info() { printf '[INFO] %s\n' "$*" >&2; }
 error() { printf '[ERROR] %s\n' "$*" >&2; exit 1; }
+
+require_command() {
+    command -v "$1" >/dev/null 2>&1 || error "Missing required command: $1"
+}
