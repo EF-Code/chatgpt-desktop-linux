@@ -62,3 +62,9 @@ resolve_deb() {
     download_verified "$DEB_URL" "$DEB_SHA256" "$DEB_PATH"
     printf '%s\n' "$DEB_PATH"
 }
+
+resolve_appimagetool() {
+    if [ -n "$APPIMAGETOOL_PATH" ]; then
+        [ -x "$APPIMAGETOOL_PATH" ] || error "APPIMAGETOOL is not executable: $APPIMAGETOOL_PATH"
+        printf '%s\n' "$APPIMAGETOOL_PATH"
+        return
