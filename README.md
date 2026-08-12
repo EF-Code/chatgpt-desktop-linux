@@ -52,6 +52,8 @@ If the host does not provide FUSE, use the AppImage runtime fallback:
 
 The AppImage still uses host GTK, graphics, audio, DBus, and desktop-integration libraries. It is not a promise of universal binary compatibility, and OpenAI does not provide support for this repackaging.
 
+By default the launcher leaves Electron's normal profile selection intact, so an existing ChatGPT/Codex login can be reused without signing in again. It removes stale CLI, resource, profile, and launcher overrides inherited from another installation while preserving the user's normal session directory. For an intentionally isolated profile, set `CODEX_LINUX_USER_DATA_DIR=/path/to/profile` or pass Electron's `--user-data-dir` option.
+
 ## Provenance and updates
 
 The current pin is in [`versions.env`](versions.env). Update it only after obtaining a package from the official download flow and verifying the corresponding official repository index entry. The builder refuses a digest mismatch.

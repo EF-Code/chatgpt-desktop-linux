@@ -17,6 +17,54 @@ resolve_appdir() {
 APPDIR=${APPDIR:-$(resolve_appdir)}
 export APPDIR
 
+user_data_dir=${CODEX_LINUX_USER_DATA_DIR:-}
+
+has_user_data_dir=0
+for arg in "$@"; do
+    case "$arg" in
+        --user-data-dir|--user-data-dir=*) has_user_data_dir=1 ;;
+    esac
+done
+[ "$has_user_data_dir" -eq 1 ] || [ -z "$user_data_dir" ] || set -- "--user-data-dir=$user_data_dir" "$@"
+
+# The default deliberately leaves Electron's normal profile selection alone so
+# an existing ChatGPT/Codex login can be reused. Set CODEX_LINUX_USER_DATA_DIR
+# (or pass --user-data-dir) only when an isolated profile is wanted.
+#
+# Do not let another installation redirect this packaged app to its CLI,
+# resources, profile, or launcher state. CODEX_HOME is intentionally preserved
+# because it is the user's shared CLI configuration directory.
+unset \
+    CODEX_BROWSER_USE_NODE_PATH \
+    CODEX_CI \
+    CODEX_CLI_PATH \
+    CODEX_CLI_SOURCE_PATH \
+    CODEX_ELECTRON_RESOURCES_PATH \
+    CODEX_ELECTRON_USER_DATA_DIR \
+    CODEX_ELECTRON_USER_DATA_PATH \
+    CODEX_INTERNAL_ORIGINATOR_OVERRIDE \
+    CODEX_LINUX_APP_DIR \
+    CODEX_LINUX_APP_DISPLAY_NAME \
+    CODEX_LINUX_APP_ID \
+    CODEX_LINUX_APP_STATE_DIR \
+    CODEX_LINUX_FEATURES_DIR \
+    CODEX_LINUX_INSTANCE_ID \
+    CODEX_LINUX_LAUNCH_ACTION_SOCKET \
+    CODEX_LINUX_LAUNCHER_CMD \
+    CODEX_LINUX_LAUNCHED_DESKTOP_ENTRY \
+    CODEX_LINUX_MULTI_LAUNCH \
+    CODEX_LINUX_PERMISSION_PROFILE \
+    CODEX_LINUX_SETTINGS_FILE \
+    CODEX_LINUX_USER_PATH \
+    CODEX_LINUX_USER_DATA_DIR \
+    CODEX_LINUX_WEBVIEW_PORT \
+    CODEX_MANAGED_NODE_RUNTIME_DIR \
+    CODEX_NODE_REPL_PATH \
+    CODEX_PERMISSION_PROFILE \
+    CODEX_SHELL \
+    CODEX_THREAD_ID \
+    CODEX_UPDATE_MANAGER_PATH
+
 if [ "${CODEX_LINUX_DISABLE_GPU_COMPOSITING:-1}" = 1 ]; then
     has_gpu_flag=0
     for arg in "$@"; do
