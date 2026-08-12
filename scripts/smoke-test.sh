@@ -25,3 +25,9 @@ else
         printf '%s\n' 'FUSE is unavailable; using --appimage-extract-and-run'
         version_output=$(timeout 30s "$APPIMAGE" --appimage-extract-and-run --version)
     else
+        cat "$direct_error" >&2
+        rm -f "$direct_error"
+        exit 1
+    fi
+fi
+rm -f "$direct_error"
