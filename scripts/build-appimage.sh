@@ -92,3 +92,7 @@ trap cleanup EXIT
 
 info "Extracting official data payload"
 ar p "$DEB_PATH" data.tar.xz | tar -xJf - -C "$APPDIR"
+
+# Debian integration files cannot be applied from inside an AppImage.
+rm -rf "$APPDIR/etc"
+rm -f "$APPDIR/usr/share/applications/chatgpt.desktop"
