@@ -31,3 +31,6 @@ else
     fi
 fi
 rm -f "$direct_error"
+printf '%s\n' "$version_output"
+[ -n "$version_output" ] || { printf '[ERROR] Application returned no version output\n' >&2; exit 1; }
+printf '%s\n' 'smoke test passed'
