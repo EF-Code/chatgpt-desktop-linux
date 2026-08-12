@@ -27,3 +27,6 @@ Build and verify:
 
 The builder reuses `~/Downloads/chatgpt_amd64.deb` when it is present. To use another authorized copy:
 
+```bash
+CHATGPT_DEB_PATH=/path/to/chatgpt_amd64.deb ./scripts/build-appimage.sh
+```
