@@ -6,3 +6,9 @@ resolve_appdir() {
     while [ -L "$source" ]; do
         dir=$(CDPATH= cd -- "$(dirname -- "$source")" && pwd)
         source=$(readlink -- "$source")
+        case "$source" in
+            /*) ;;
+            *) source="$dir/$source" ;;
+        esac
+    done
+    CDPATH= cd -- "$(dirname -- "$source")" && pwd
