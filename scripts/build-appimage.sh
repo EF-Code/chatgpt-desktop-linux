@@ -36,3 +36,8 @@ download_verified() {
     local digest=$2
     local output=$3
     local actual
+
+    mkdir -p "$(dirname -- "$output")"
+    if [ ! -f "$output" ]; then
+        info "Downloading $(basename -- "$output")"
+        curl --fail --location --retry 3 --connect-timeout 15 --max-time 600 "$url" -o "$output"
