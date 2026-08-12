@@ -55,3 +55,6 @@ jobs:
 
       - name: Run static checks
         run: ./tests/static.sh
+
+      - name: Build AppImage from official package
+        run: ./scripts/build-appimage.sh
