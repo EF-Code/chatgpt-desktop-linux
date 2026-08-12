@@ -18,3 +18,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes \
+            desktop-file-utils \
+            libasound2 \
+            libatk-bridge2.0-0 \
+            libatk1.0-0 \
