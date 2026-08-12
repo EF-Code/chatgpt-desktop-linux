@@ -34,3 +34,6 @@ CHATGPT_DEB_PATH=/path/to/chatgpt_amd64.deb ./scripts/build-appimage.sh
 Run the result without installing it:
 
 ```bash
+chmod +x dist/codex-linux-26.803.81509-x86_64.AppImage
+./dist/codex-linux-26.803.81509-x86_64.AppImage
+```
