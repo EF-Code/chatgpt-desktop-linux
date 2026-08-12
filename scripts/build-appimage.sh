@@ -118,3 +118,6 @@ missing=$(ldd "$APPDIR/usr/lib/chatgpt/ChatGPT" 2>&1 | grep 'not found' || true)
 output="$DIST_DIR/codex-linux-${CHATGPT_VERSION}-x86_64.AppImage"
 rm -f "$output"
 info "Building $output"
+ARCH=x86_64 VERSION="$CHATGPT_VERSION" "$APPIMAGETOOL_PATH" --no-appstream "$APPDIR" "$output"
+chmod 0755 "$output"
+sha256sum "$output" > "$output.sha256"
