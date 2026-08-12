@@ -13,3 +13,6 @@ file "$APPIMAGE" | grep -q 'ELF' || {
     printf '[ERROR] File is not an ELF AppImage: %s\n' "$APPIMAGE" >&2
     exit 1
 }
+
+printf '%s\n' '--- AppImage runtime ---'
+"$APPIMAGE" --appimage-version
