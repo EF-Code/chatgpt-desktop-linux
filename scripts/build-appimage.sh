@@ -41,3 +41,8 @@ download_verified() {
     if [ ! -f "$output" ]; then
         info "Downloading $(basename -- "$output")"
         curl --fail --location --retry 3 --connect-timeout 15 --max-time 600 "$url" -o "$output"
+    fi
+    actual=$(sha256sum "$output" | awk '{print $1}')
+    [ "$actual" = "$digest" ] || {
+        error "SHA-256 mismatch for $output: expected $digest, got $actual"
+    }
