@@ -74,3 +74,9 @@ resolve_appimagetool() {
         APPIMAGETOOL_PATH=$(command -v appimagetool)
         printf '%s\n' "$APPIMAGETOOL_PATH"
         return
+    fi
+
+    APPIMAGETOOL_PATH="$CACHE_DIR/appimagetool-x86_64.AppImage"
+    download_verified "$APPIMAGETOOL_URL" "$APPIMAGETOOL_SHA256" "$APPIMAGETOOL_PATH"
+    chmod 0755 "$APPIMAGETOOL_PATH"
+    printf '%s\n' "$APPIMAGETOOL_PATH"
