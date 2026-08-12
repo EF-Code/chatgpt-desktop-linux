@@ -5,3 +5,8 @@ dist/
 *.deb
 *.AppImage
 *.AppImage.zsync
+
+# Local package/app inspection
+AppDir/
+appimagetool*
+*.log
