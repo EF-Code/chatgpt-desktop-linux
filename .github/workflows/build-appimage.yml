@@ -30,3 +30,7 @@ jobs:
             libdrm2 \
             libgbm1 \
             libgcc-s1 \
+            libgdk-pixbuf-2.0-0 \
+            libgl1 \
+            libglib2.0-0 \
+            libgraphite2-3 \
