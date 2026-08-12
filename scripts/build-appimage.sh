@@ -14,7 +14,7 @@ ARCH=$(uname -m)
 
 BUILD_DIR=${BUILD_DIR:-$REPO_DIR/build}
 DIST_DIR=${DIST_DIR:-$REPO_DIR/dist}
-CACHE_DIR=${CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/codex-linux}
+CACHE_DIR=${CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/chatgpt-desktop-linux}
 DEB_PATH=${CHATGPT_DEB_PATH:-${HOME}/Downloads/chatgpt_amd64.deb}
 DEB_URL=${CHATGPT_DEB_URL}
 DEB_SHA256=${CHATGPT_DEB_SHA256}
@@ -102,20 +102,20 @@ rm -f "$APPDIR/usr/share/applications/chatgpt.desktop"
 [ -f "$APPDIR/usr/share/pixmaps/chatgpt.png" ] || error "Extracted icon is missing"
 
 mkdir -p "$APPDIR/usr/share/applications"
-cp "$REPO_DIR/packaging/appimage/codex-linux.desktop" "$APPDIR/usr/share/applications/codex-linux.desktop"
-cp "$REPO_DIR/packaging/appimage/codex-linux.desktop" "$APPDIR/codex-linux.desktop"
-cp "$APPDIR/usr/share/pixmaps/chatgpt.png" "$APPDIR/codex-linux.png"
+cp "$REPO_DIR/packaging/appimage/chatgpt-desktop.desktop" "$APPDIR/usr/share/applications/chatgpt-desktop.desktop"
+cp "$REPO_DIR/packaging/appimage/chatgpt-desktop.desktop" "$APPDIR/chatgpt-desktop.desktop"
+cp "$APPDIR/usr/share/pixmaps/chatgpt.png" "$APPDIR/chatgpt-desktop.png"
 cp "$APPDIR/usr/share/pixmaps/chatgpt.png" "$APPDIR/.DirIcon"
 cp "$REPO_DIR/packaging/appimage/AppRun" "$APPDIR/AppRun"
 chmod 0755 "$APPDIR/AppRun"
-chmod 0644 "$APPDIR/usr/share/applications/codex-linux.desktop"
+chmod 0644 "$APPDIR/usr/share/applications/chatgpt-desktop.desktop"
 
-desktop-file-validate "$APPDIR/usr/share/applications/codex-linux.desktop"
+desktop-file-validate "$APPDIR/usr/share/applications/chatgpt-desktop.desktop"
 
 missing=$(ldd "$APPDIR/usr/lib/chatgpt/ChatGPT" 2>&1 | grep 'not found' || true)
 [ -z "$missing" ] || error "Host libraries missing for the main Electron binary:\n$missing"
 
-output="$DIST_DIR/codex-linux-${CHATGPT_VERSION}-x86_64.AppImage"
+output="$DIST_DIR/chatgpt-desktop-${CHATGPT_VERSION}-x86_64.AppImage"
 rm -f "$output"
 info "Building $output"
 ARCH=x86_64 VERSION="$CHATGPT_VERSION" "$APPIMAGETOOL_PATH" --no-appstream "$APPDIR" "$output"

@@ -1,4 +1,4 @@
-name: Build Linux AppImage
+name: Build ChatGPT Desktop Linux AppImage
 
 on:
   workflow_dispatch:
@@ -60,4 +60,4 @@ jobs:
         run: ./scripts/build-appimage.sh
 
       - name: Smoke test AppImage
-        run: ./scripts/smoke-test.sh dist/codex-linux-*-x86_64.AppImage
+        run: ./scripts/smoke-test.sh dist/chatgpt-desktop-*-x86_64.AppImage
