@@ -6,3 +6,4 @@ Exec=codex-linux %U
 Icon=codex-linux
 Type=Application
 StartupNotify=true
+Categories=Development;
