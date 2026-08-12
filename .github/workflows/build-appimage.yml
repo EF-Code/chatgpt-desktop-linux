@@ -58,3 +58,6 @@ jobs:
 
       - name: Build AppImage from official package
         run: ./scripts/build-appimage.sh
+
+      - name: Smoke test AppImage
+        run: ./scripts/smoke-test.sh dist/codex-linux-*-x86_64.AppImage
