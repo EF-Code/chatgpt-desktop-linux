@@ -38,3 +38,7 @@ jobs:
             libnspr4 \
             libnss3 \
             libpango-1.0-0 \
+            libstdc++6 \
+            libudev1 \
+            libusb-1.0-0 \
+            libx11-6 \
