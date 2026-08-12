@@ -1,2 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+
+APPIMAGE=${1:-}
+[ -n "$APPIMAGE" ] || {
+    printf 'usage: %s path/to/codex-linux.AppImage\n' "$0" >&2
+    exit 2
+}
+[ -f "$APPIMAGE" ] || { printf '[ERROR] Missing AppImage: %s\n' "$APPIMAGE" >&2; exit 1; }
+[ -x "$APPIMAGE" ] || { printf '[ERROR] AppImage is not executable: %s\n' "$APPIMAGE" >&2; exit 1; }
