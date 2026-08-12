@@ -19,3 +19,5 @@ printf '%s\n' '--- AppImage runtime ---'
 printf '%s\n' '--- bundled application version ---'
 direct_error=$(mktemp)
 if version_output=$(timeout 30s "$APPIMAGE" --version 2>"$direct_error"); then
+    :
+else
