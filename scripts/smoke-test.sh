@@ -21,3 +21,7 @@ direct_error=$(mktemp)
 if version_output=$(timeout 30s "$APPIMAGE" --version 2>"$direct_error"); then
     :
 else
+    if grep -Eiq 'fuse|fusermount|cannot mount AppImage' "$direct_error"; then
+        printf '%s\n' 'FUSE is unavailable; using --appimage-extract-and-run'
+        version_output=$(timeout 30s "$APPIMAGE" --appimage-extract-and-run --version)
+    else
