@@ -39,3 +39,7 @@ chmod +x dist/codex-linux-26.803.81509-x86_64.AppImage
 ```
 
 The AppImage defaults to `--disable-gpu-compositing` because Electron's GPU process can fail from an AppImage mount on some Wayland/Intel systems even when the same payload works extracted. To try hardware compositing, run:
+
+```bash
+CODEX_LINUX_DISABLE_GPU_COMPOSITING=0 ./dist/codex-linux-26.803.81509-x86_64.AppImage
+```
