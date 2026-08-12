@@ -30,3 +30,9 @@ require_command() {
 for command_name in ar tar xz curl sha256sum mksquashfs desktop-file-validate file; do
     require_command "$command_name"
 done
+
+download_verified() {
+    local url=$1
+    local digest=$2
+    local output=$3
+    local actual
