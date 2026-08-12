@@ -96,3 +96,7 @@ ar p "$DEB_PATH" data.tar.xz | tar -xJf - -C "$APPDIR"
 # Debian integration files cannot be applied from inside an AppImage.
 rm -rf "$APPDIR/etc"
 rm -f "$APPDIR/usr/share/applications/chatgpt.desktop"
+
+[ -x "$APPDIR/usr/lib/chatgpt/ChatGPT" ] || error "Extracted ChatGPT binary is missing"
+[ -x "$APPDIR/usr/lib/chatgpt/codex-launcher" ] || error "Extracted launcher is missing"
+[ -f "$APPDIR/usr/share/pixmaps/chatgpt.png" ] || error "Extracted icon is missing"
