@@ -14,3 +14,6 @@ Requirements:
 
 On Manjaro, the usual host runtime is:
 
+```bash
+sudo pacman -Syu --needed gtk3 libnotify nss xdg-utils at-spi2-core libdrm mesa libxcb glib2 alsa-lib cairo cups dbus expat gcc-libs gdk-pixbuf2 libglvnd pango libx11 libxcomposite libxdamage libxext libxfixes libxkbcommon libxrandr
+```
