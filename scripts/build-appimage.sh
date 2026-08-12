@@ -52,3 +52,8 @@ resolve_deb() {
     local actual
     if [ -f "$DEB_PATH" ]; then
         actual=$(sha256sum "$DEB_PATH" | awk '{print $1}')
+        [ "$actual" = "$DEB_SHA256" ] || {
+            error "SHA-256 mismatch for $DEB_PATH: expected $DEB_SHA256, got $actual"
+        }
+        printf '%s\n' "$DEB_PATH"
+        return
