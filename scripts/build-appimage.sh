@@ -89,3 +89,6 @@ mkdir -p "$BUILD_DIR" "$DIST_DIR"
 APPDIR=$(mktemp -d "$BUILD_DIR/appdir.XXXXXX")
 cleanup() { rm -rf "$APPDIR"; }
 trap cleanup EXIT
+
+info "Extracting official data payload"
+ar p "$DEB_PATH" data.tar.xz | tar -xJf - -C "$APPDIR"
