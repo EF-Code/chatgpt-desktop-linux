@@ -30,3 +30,7 @@ The builder reuses `~/Downloads/chatgpt_amd64.deb` when it is present. To use an
 ```bash
 CHATGPT_DEB_PATH=/path/to/chatgpt_amd64.deb ./scripts/build-appimage.sh
 ```
+
+Run the result without installing it:
+
+```bash
