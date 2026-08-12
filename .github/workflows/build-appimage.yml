@@ -52,3 +52,6 @@ jobs:
             libxrandr2 \
             squashfs-tools \
             xz-utils
+
+      - name: Run static checks
+        run: ./tests/static.sh
