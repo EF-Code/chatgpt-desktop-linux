@@ -114,3 +114,7 @@ desktop-file-validate "$APPDIR/usr/share/applications/codex-linux.desktop"
 
 missing=$(ldd "$APPDIR/usr/lib/chatgpt/ChatGPT" 2>&1 | grep 'not found' || true)
 [ -z "$missing" ] || error "Host libraries missing for the main Electron binary:\n$missing"
+
+output="$DIST_DIR/codex-linux-${CHATGPT_VERSION}-x86_64.AppImage"
+rm -f "$output"
+info "Building $output"
