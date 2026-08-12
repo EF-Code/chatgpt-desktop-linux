@@ -12,3 +12,7 @@ resolve_appdir() {
         esac
     done
     CDPATH= cd -- "$(dirname -- "$source")" && pwd
+}
+
+APPDIR=${APPDIR:-$(resolve_appdir)}
+export APPDIR
