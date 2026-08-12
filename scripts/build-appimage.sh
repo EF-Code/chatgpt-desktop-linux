@@ -106,3 +106,7 @@ cp "$REPO_DIR/packaging/appimage/codex-linux.desktop" "$APPDIR/usr/share/applica
 cp "$REPO_DIR/packaging/appimage/codex-linux.desktop" "$APPDIR/codex-linux.desktop"
 cp "$APPDIR/usr/share/pixmaps/chatgpt.png" "$APPDIR/codex-linux.png"
 cp "$APPDIR/usr/share/pixmaps/chatgpt.png" "$APPDIR/.DirIcon"
+cp "$REPO_DIR/packaging/appimage/AppRun" "$APPDIR/AppRun"
+chmod 0755 "$APPDIR/AppRun"
+chmod 0644 "$APPDIR/usr/share/applications/codex-linux.desktop"
+
