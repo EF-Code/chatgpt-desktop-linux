@@ -9,3 +9,5 @@ if git -C "$repo_dir" ls-files | grep -E '\.(deb|AppImage)(\.sha256)?$'; then
     printf '[ERROR] Proprietary package or generated AppImage is tracked\n' >&2
     exit 1
 fi
+
+printf '%s\n' 'static checks passed'
