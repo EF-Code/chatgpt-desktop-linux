@@ -110,3 +110,7 @@ cp "$REPO_DIR/packaging/appimage/AppRun" "$APPDIR/AppRun"
 chmod 0755 "$APPDIR/AppRun"
 chmod 0644 "$APPDIR/usr/share/applications/codex-linux.desktop"
 
+desktop-file-validate "$APPDIR/usr/share/applications/codex-linux.desktop"
+
+missing=$(ldd "$APPDIR/usr/lib/chatgpt/ChatGPT" 2>&1 | grep 'not found' || true)
+[ -z "$missing" ] || error "Host libraries missing for the main Electron binary:\n$missing"
