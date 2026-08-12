@@ -14,3 +14,9 @@ printf '%s\n' '--- host architecture ---'
 uname -m
 printf '%s\n' '--- missing libraries ---'
 missing=$(ldd "$binary" 2>&1 | grep 'not found' || true)
+if [ -n "$missing" ]; then
+    printf '%s\n' "$missing"
+    exit 1
+fi
+printf '%s\n' 'none'
+printf '%s\n' 'main Electron dependencies resolve on this host'
