@@ -11,3 +11,11 @@ ARCH=$(uname -m)
     printf '[ERROR] The official Linux package is currently x86_64-only (found %s).\n' "$ARCH" >&2
     exit 1
 }
+
+BUILD_DIR=${BUILD_DIR:-$REPO_DIR/build}
+DIST_DIR=${DIST_DIR:-$REPO_DIR/dist}
+CACHE_DIR=${CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/codex-linux}
+DEB_PATH=${CHATGPT_DEB_PATH:-${HOME}/Downloads/chatgpt_amd64.deb}
+DEB_URL=${CHATGPT_DEB_URL}
+DEB_SHA256=${CHATGPT_DEB_SHA256}
+APPIMAGETOOL_PATH=${APPIMAGETOOL:-}
