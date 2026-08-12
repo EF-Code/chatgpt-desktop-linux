@@ -20,3 +20,5 @@ sudo pacman -Syu --needed gtk3 libnotify nss xdg-utils at-spi2-core libdrm mesa 
 
 Build and verify:
 
+```bash
+./scripts/build-appimage.sh
