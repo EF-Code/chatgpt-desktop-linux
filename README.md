@@ -11,3 +11,6 @@ Requirements:
 - x86_64 Linux
 - `ar`, `tar`, `xz`, `curl`, `sha256sum`, `mksquashfs`, and `desktop-file-validate`
 - a working GTK/Chromium Linux runtime for the smoke test
+
+On Manjaro, the usual host runtime is:
+
