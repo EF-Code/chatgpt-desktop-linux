@@ -63,3 +63,5 @@ GitHub Actions builds and smoke-tests the AppImage but deliberately does not upl
 ## Scope and license
 
 This is an unofficial community wrapper and is not affiliated with OpenAI. ChatGPT, Codex, OpenAI names, trademarks, services, application code, binaries, and assets remain the property of OpenAI or their respective owners. Users must obtain and use the application in accordance with applicable OpenAI terms.
+
+The MIT license in this repository applies only to this wrapper's source code, packaging logic, documentation, and tests. It does not grant rights to OpenAI software or services.
