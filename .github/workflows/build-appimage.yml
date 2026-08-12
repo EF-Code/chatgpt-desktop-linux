@@ -46,3 +46,9 @@ jobs:
             libxcb1 \
             libxcomposite1 \
             libxdamage1 \
+            libxext6 \
+            libxfixes3 \
+            libxkbcommon0 \
+            libxrandr2 \
+            squashfs-tools \
+            xz-utils
