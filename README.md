@@ -43,3 +43,8 @@ The AppImage defaults to `--disable-gpu-compositing` because Electron's GPU proc
 ```bash
 CODEX_LINUX_DISABLE_GPU_COMPOSITING=0 ./dist/codex-linux-26.803.81509-x86_64.AppImage
 ```
+
+If the host does not provide FUSE, use the AppImage runtime fallback:
+
+```bash
+./dist/codex-linux-26.803.81509-x86_64.AppImage --appimage-extract-and-run
